@@ -1,0 +1,87 @@
+{
+ "id": "regression-plant-shovel",
+ "ops": [
+  {
+   "op": "scene",
+   "name": "MainMenu",
+   "timeoutMs": 30000
+  },
+  {
+   "op": "assert",
+   "scene": "MainMenu",
+   "battle": false
+  },
+  {
+   "op": "adventure",
+   "chapter": 1,
+   "level": 1,
+   "timeoutMs": 30000
+  },
+  {
+   "op": "assert",
+   "scene": "TowerDefense",
+   "node": "TowerDefenseControlNew"
+  },
+  {
+   "op": "choose",
+   "count": 5,
+   "timeoutMs": 40000
+  },
+  {
+   "op": "assert",
+   "battle": true,
+   "slot": 1,
+   "ready": true
+  },
+  {
+   "op": "plant",
+   "slot": 1,
+   "row": 3,
+   "col": 4
+  },
+  {
+   "op": "wait",
+   "ms": 300
+  },
+  {
+   "op": "assert",
+   "slot": 1,
+   "ready": false
+  },
+  {
+   "op": "shot",
+   "name": "before-shovel"
+  },
+  {
+   "op": "shovel",
+   "row": 3,
+   "col": 4
+  },
+  {
+   "op": "wait",
+   "ms": 300
+  },
+  {
+   "op": "shot",
+   "name": "after-shovel"
+  },
+  {
+   "op": "compare",
+   "a": "before-shovel",
+   "b": "after-shovel"
+  },
+  {
+   "op": "assert",
+   "asserts": [
+    {
+     "kind": "scene",
+     "value": "TowerDefense"
+    },
+    {
+     "kind": "node",
+     "value": "TowerDefenseInGameSeedBank"
+    }
+   ]
+  }
+ ]
+}

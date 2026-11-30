@@ -1,0 +1,17 @@
+{
+ "id": "smoke-status",
+ "ops": [
+  {
+   "op": "status"
+  },
+  {
+   "op": "readlog",
+   "lines": 3,
+   "filter": "AgentBridge"
+  },
+  {
+   "op": "shot",
+   "name": "smoke"
+  }
+ ]
+}

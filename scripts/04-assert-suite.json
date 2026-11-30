@@ -1,0 +1,71 @@
+{
+ "id": "assert-suite",
+ "ops": [
+  {
+   "op": "scene",
+   "name": "MainMenu",
+   "timeoutMs": 30000
+  },
+  {
+   "op": "assert",
+   "scene": "MainMenu",
+   "battle": false
+  },
+  {
+   "op": "assert",
+   "node": "AdventureButton"
+  },
+  {
+   "op": "assert",
+   "path": "/root/MainMenu/Background",
+   "visible": true
+  },
+  {
+   "op": "assert",
+   "asserts": [
+    {
+     "kind": "scene",
+     "value": "MainMenu"
+    },
+    {
+     "kind": "node",
+     "value": "AdventureButton"
+    }
+   ]
+  },
+  {
+   "op": "pixel",
+   "points": [
+    [
+     10,
+     10
+    ],
+    [
+     800,
+     450
+    ]
+   ]
+  },
+  {
+   "op": "pixel",
+   "points": [
+    [
+     10,
+     10
+    ],
+    [
+     800,
+     450
+    ]
+   ]
+  },
+  {
+   "op": "shot",
+   "name": "menu-baseline",
+   "baseline": "main-menu",
+   "maxDiffRatio": 0.02,
+   "autoBaseline": true
+  }
+ ],
+ "note": "主菜单断言套：场景/节点/路径/批量 + 取色取样（颜色断言请先 pixel 取值再写进脚本，见 README §3.6）"
+}

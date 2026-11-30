@@ -1,0 +1,227 @@
+{
+  "Version": "1.0",
+  "Name": "AgentBridge_Test",
+  "LevelName": "调试测试关",
+  "Description": "AI 调试桥自带的示例关卡：预设 6 张卡、3 波僵尸、割草机全开，方便外部 AI 直接验证种植/铲子/手套/胜利。",
+  "LevelNumber": 1.0,
+  "HomeWorld": "Morden",
+  "Process": {
+    "Name": "Wave",
+    "Data": {
+      "BeginCol": 6.0,
+      "MowerUse": true,
+      "StormOpen": false,
+      "FlagZombie": "ZombieFlag",
+      "FlagWaveInterval": 20.0,
+      "MinNextWaveHealthPercentage": 0.1,
+      "MaxNextWaveHealthPercentage": 0.15,
+      "SpawnColStart": 10.0,
+      "SpawnColEnd": 20.0,
+      "Dynamic": [
+        {
+          "StartingWave": 1.0,
+          "StartingPoints": 20.0,
+          "PointIncrementPerWave": 10.0,
+          "ZombiePool": [
+            "ZombieNormal"
+          ]
+        }
+      ],
+      "Wave": [
+        {
+          "DynamicPlantfood": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Event": [],
+          "Spawn": [
+            {
+              "Line": 3.0,
+              "Num": 1.0,
+              "Zombie": "ZombieNormal"
+            }
+          ]
+        },
+        {
+          "DynamicPlantfood": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Event": [],
+          "Spawn": [
+            {
+              "Line": 2.0,
+              "Num": 2.0,
+              "Zombie": "ZombieNormal"
+            }
+          ]
+        },
+        {
+          "DynamicPlantfood": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Event": [],
+          "Spawn": [
+            {
+              "Line": 4.0,
+              "Num": 2.0,
+              "Zombie": "ZombieNormal"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "Feature": [
+    {
+      "Name": "Map",
+      "Data": {
+        "MapName": "FrontlawnEmpty"
+      }
+    },
+    {
+      "Name": "Camera",
+      "Data": {}
+    },
+    {
+      "Name": "Mower",
+      "Data": {}
+    },
+    {
+      "Name": "Brain",
+      "Data": {}
+    },
+    {
+      "Name": "PacketPick",
+      "Data": {}
+    },
+    {
+      "Name": "Progress",
+      "Data": {}
+    },
+    {
+      "Name": "Sun",
+      "Data": {
+        "Begin": 300.0,
+        "Open": true,
+        "SpawnInterval": 6.0,
+        "SpawnNum": 50.0,
+        "MovingMethod": "Land"
+      }
+    },
+    {
+      "Name": "SeedBank",
+      "Data": {
+        "Method": "PRESET",
+        "ColdDownStart": false,
+        "ColdDownUse": true,
+        "PlantColumn": false,
+        "Packet": [
+          {
+            "PacketName": "PlantIceSpearPea"
+          },
+          {
+            "PacketName": "PlantGatlingPea"
+          },
+          {
+            "PacketName": "PlantGatlingCat"
+          },
+          {
+            "PacketName": "PlantThreeCactus"
+          },
+          {
+            "PacketName": "PlantGatlingPot"
+          },
+          {
+            "PacketName": "PlantPumpkinFireIce"
+          }
+        ]
+      }
+    },
+    {
+      "Name": "PacketBank",
+      "Data": {
+        "PacketBankName": "GeneralPlant"
+      }
+    },
+    {
+      "Name": "Shovel",
+      "Data": {}
+    },
+    {
+      "Name": "Wave",
+      "Data": {
+        "BeginCol": 6.0,
+        "MowerUse": true,
+        "StormOpen": false,
+        "FlagZombie": "ZombieFlag",
+        "FlagWaveInterval": 20.0,
+        "MinNextWaveHealthPercentage": 0.1,
+        "MaxNextWaveHealthPercentage": 0.15,
+        "SpawnColStart": 10.0,
+        "SpawnColEnd": 20.0,
+        "Dynamic": [
+          {
+            "StartingWave": 1.0,
+            "StartingPoints": 20.0,
+            "PointIncrementPerWave": 10.0,
+            "ZombiePool": [
+              "ZombieNormal"
+            ]
+          }
+        ],
+        "Wave": [
+          {
+            "DynamicPlantfood": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Event": [],
+            "Spawn": [
+              {
+                "Line": 3.0,
+                "Num": 1.0,
+                "Zombie": "ZombieNormal"
+              }
+            ]
+          },
+          {
+            "DynamicPlantfood": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Event": [],
+            "Spawn": [
+              {
+                "Line": 2.0,
+                "Num": 2.0,
+                "Zombie": "ZombieNormal"
+              }
+            ]
+          },
+          {
+            "DynamicPlantfood": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Event": [],
+            "Spawn": [
+              {
+                "Line": 4.0,
+                "Num": 2.0,
+                "Zombie": "ZombieNormal"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

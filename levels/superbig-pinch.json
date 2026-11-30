@@ -1,0 +1,200 @@
+{
+ "Name": "AbSuperBigPinchTest",
+ "Description": "AI 调试桥 pinch 测试专用：27x15 SuperBig（enableBattleZoom=true），满阳光+预设卡，凑够波数不快速失败",
+ "LevelName": "AbSuperBigPinchTest",
+ "LevelNumber": 1,
+ "HomeWorld": "Morden",
+ "Process": {
+  "Name": "Wave",
+  "Data": {
+   "MowerUse": true
+  }
+ },
+ "Feature": [
+  {
+   "Name": "Map",
+   "Data": {
+    "MapName": "FrontlawnSuperBig"
+   }
+  },
+  {
+   "Name": "BGM",
+   "Data": {
+    "BackgroundMusic": "Frontlawn"
+   }
+  },
+  {
+   "Name": "Event",
+   "Data": {
+    "EventInit": [],
+    "EventReady": [],
+    "EventStart": []
+   }
+  },
+  {
+   "Name": "PacketBank",
+   "Data": {
+    "PacketBankName": "GeneralPlant"
+   }
+  },
+  {
+   "Name": "SeedBank",
+   "Data": {
+    "ColdDownStart": false,
+    "ColdDownUse": true,
+    "Method": "Preset",
+    "Packet": [
+     "PlantSunflowerPea",
+     "PlantFirenut",
+     "PlantIcePea"
+    ],
+    "PlantColumn": false
+   }
+  },
+  {
+   "Name": "ScreenEffect",
+   "Data": {
+    "PacketBankMethod": 2,
+    "StormOpen": false
+   }
+  },
+  {
+   "Name": "Sun",
+   "Data": {
+    "Begin": 5000,
+    "MaxSun": -1,
+    "MovingMethod": "Land",
+    "Open": true,
+    "SpawnInterval": 12,
+    "SpawnNum": 50
+   }
+  },
+  {
+   "Name": "Wave",
+   "Data": {
+    "BeginCol": 20,
+    "Dynamic": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "FlagWaveInterval": 60,
+    "FlagZombie": "ZombieFlag",
+    "MaxNextWaveHealthPercentage": 0.6,
+    "MinNextWaveHealthPercentage": 0.15,
+    "SpawnColEnd": 25,
+    "SpawnColStart": 25,
+    "SpawnOverride": {},
+    "Survival": "LuckyBloverProMaxBaseNormal",
+    "Wave": [
+     {
+      "Event": [],
+      "DynamicPlantfood": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "Spawn": []
+     },
+     {
+      "Event": [],
+      "DynamicPlantfood": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "Spawn": []
+     },
+     {
+      "Event": [],
+      "DynamicPlantfood": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "Spawn": []
+     },
+     {
+      "Event": [],
+      "DynamicPlantfood": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "Spawn": []
+     },
+     {
+      "Event": [],
+      "DynamicPlantfood": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "Spawn": []
+     },
+     {
+      "Event": [],
+      "DynamicPlantfood": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "Spawn": []
+     }
+    ]
+   }
+  },
+  {
+   "Name": "Camera",
+   "Data": {}
+  },
+  {
+   "Name": "Shovel",
+   "Data": {}
+  },
+  {
+   "Name": "PacketPick",
+   "Data": {}
+  },
+  {
+   "Name": "Mower",
+   "Data": {}
+  },
+  {
+   "Name": "Brain",
+   "Data": {}
+  },
+  {
+   "Name": "Progress",
+   "Data": {}
+  }
+ ]
+}

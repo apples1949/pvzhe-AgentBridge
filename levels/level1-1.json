@@ -1,0 +1,484 @@
+{
+ "Version": "1.0",
+ "Name": "Level1_1",
+ "LevelName": "Level1_1",
+ "Description": "converted from unpack/Asset/Config/Level/TowerDefense/Chapter1/Level1_1.tres",
+ "LevelNumber": 1.0,
+ "HomeWorld": "Morden",
+ "Process": {
+  "Name": "Wave",
+  "Data": {
+   "BeginCol": 6.0,
+   "Dynamic": [
+    {
+     "PointIncrementPerWave": -10.0,
+     "StartingPoints": -50.0,
+     "StartingWave": 3.0,
+     "ZombiePool": [
+      "ZombieNormal"
+     ]
+    },
+    {
+     "PointIncrementPerWave": -10.0,
+     "StartingPoints": -50.0,
+     "StartingWave": 4.0,
+     "ZombiePool": [
+      "ZombieNormal"
+     ]
+    },
+    {
+     "PointIncrementPerWave": -5.0,
+     "StartingPoints": -100.0,
+     "StartingWave": 5.0,
+     "ZombiePool": [
+      "ZombieNormal"
+     ]
+    },
+    {},
+    {
+     "PointIncrementPerWave": 20.0,
+     "StartingPoints": 20.0,
+     "StartingWave": 5.0,
+     "ZombiePool": [
+      "ZombieNormal"
+     ]
+    },
+    {
+     "PointIncrementPerWave": 40.0,
+     "StartingPoints": 40.0,
+     "StartingWave": 4.0,
+     "ZombiePool": [
+      "ZombieNormal"
+     ]
+    },
+    {
+     "PointIncrementPerWave": 60.0,
+     "StartingPoints": 60.0,
+     "StartingWave": 3.0,
+     "ZombiePool": [
+      "ZombieNormal"
+     ]
+    }
+   ],
+   "FlagWaveInterval": 5.0,
+   "FlagZombie": "ZombieFlag",
+   "MaxNextWaveHealthPercentage": 0.15,
+   "MinNextWaveHealthPercentage": 0.1,
+   "MowerUse": true,
+   "SpawnColEnd": 20.0,
+   "SpawnColStart": 10.0,
+   "StormOpen": false,
+   "Wave": [
+    {
+     "DynamicPlantfood": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Event": [],
+     "Spawn": [
+      {
+       "Line": 3.0,
+       "Num": 2.0,
+       "Zombie": "ZombieNormal"
+      }
+     ]
+    },
+    {
+     "DynamicPlantfood": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Event": [],
+     "Spawn": [
+      {
+       "Line": 3.0,
+       "Num": 3.0,
+       "Zombie": "ZombieNormal"
+      }
+     ]
+    },
+    {
+     "DynamicPlantfood": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Event": [],
+     "Spawn": [
+      {
+       "Line": 3.0,
+       "Num": 3.0,
+       "Zombie": "ZombieNormal"
+      }
+     ]
+    },
+    {
+     "DynamicPlantfood": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Event": [],
+     "Spawn": [
+      {
+       "Line": 3.0,
+       "Num": 4.0,
+       "Zombie": "ZombieNormal"
+      }
+     ]
+    },
+    {
+     "DynamicPlantfood": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Event": [],
+     "Spawn": [
+      {
+       "Line": 3.0,
+       "Num": 6.0,
+       "Zombie": "ZombieNormal"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "Feature": [
+  {
+   "Name": "BGM",
+   "Data": {
+    "BackgroundMusic": "Frontlawn"
+   }
+  },
+  {
+   "Name": "Brain",
+   "Data": {}
+  },
+  {
+   "Name": "Camera",
+   "Data": {}
+  },
+  {
+   "Name": "Event",
+   "Data": {
+    "EventInit": [
+     {
+      "EventName": "CurrentMapFunctionExecute",
+      "Value": {
+       "FunctionName": "LineUseSet",
+       "Value": [
+        1.0,
+        false
+       ]
+      }
+     },
+     {
+      "EventName": "CurrentMapFunctionExecute",
+      "Value": {
+       "FunctionName": "LineUseSet",
+       "Value": [
+        2.0,
+        false
+       ]
+      }
+     },
+     {
+      "EventName": "CurrentMapFunctionExecute",
+      "Value": {
+       "FunctionName": "LineUseSet",
+       "Value": [
+        4.0,
+        false
+       ]
+      }
+     },
+     {
+      "EventName": "CurrentMapFunctionExecute",
+      "Value": {
+       "FunctionName": "LineUseSet",
+       "Value": [
+        5.0,
+        false
+       ]
+      }
+     }
+    ],
+    "EventReady": [
+     {
+      "EventName": "CurrentMapFunctionExecute",
+      "Value": {
+       "FunctionName": "Row1Create",
+       "FunctionValue": []
+      }
+     }
+    ],
+    "EventStart": []
+   }
+  },
+  {
+   "Name": "Map",
+   "Data": {
+    "MapName": "FrontlawnEmpty"
+   }
+  },
+  {
+   "Name": "Mower",
+   "Data": {}
+  },
+  {
+   "Name": "NpcTalk",
+   "Data": {
+    "TalkName": "Level1_1Talk"
+   }
+  },
+  {
+   "Name": "PacketBank",
+   "Data": {
+    "PacketBankName": "GeneralPlant"
+   }
+  },
+  {
+   "Name": "PacketPick",
+   "Data": {}
+  },
+  {
+   "Name": "Progress",
+   "Data": {}
+  },
+  {
+   "Name": "ScreenEffect",
+   "Data": {
+    "PacketBankMethod": 1,
+    "StormOpen": false
+   }
+  },
+  {
+   "Name": "SeedBank",
+   "Data": {
+    "Method": "PRESET",
+    "ColdDownStart": false,
+    "ColdDownUse": true,
+    "PlantColumn": false,
+    "Packet": [
+     {
+      "PacketName": "PlantSunflowerPea"
+     },
+     {
+      "PacketName": "PlantFirenut"
+     },
+     {
+      "PacketName": "PlantPeaCat"
+     }
+    ]
+   }
+  },
+  {
+   "Name": "Shovel",
+   "Data": {}
+  },
+  {
+   "Name": "Sun",
+   "Data": {
+    "Begin": 500.0,
+    "MovingMethod": "Land",
+    "Open": true,
+    "SpawnInterval": 6.0,
+    "SpawnNum": 50.0
+   }
+  },
+  {
+   "Name": "Tutorial",
+   "Data": {
+    "TutorialName": "Level1_1Tutorial"
+   }
+  },
+  {
+   "Name": "Wave",
+   "Data": {
+    "BeginCol": 6.0,
+    "Dynamic": [
+     {
+      "PointIncrementPerWave": -10.0,
+      "StartingPoints": -50.0,
+      "StartingWave": 3.0,
+      "ZombiePool": [
+       "ZombieNormal"
+      ]
+     },
+     {
+      "PointIncrementPerWave": -10.0,
+      "StartingPoints": -50.0,
+      "StartingWave": 4.0,
+      "ZombiePool": [
+       "ZombieNormal"
+      ]
+     },
+     {
+      "PointIncrementPerWave": -5.0,
+      "StartingPoints": -100.0,
+      "StartingWave": 5.0,
+      "ZombiePool": [
+       "ZombieNormal"
+      ]
+     },
+     {},
+     {
+      "PointIncrementPerWave": 20.0,
+      "StartingPoints": 20.0,
+      "StartingWave": 5.0,
+      "ZombiePool": [
+       "ZombieNormal"
+      ]
+     },
+     {
+      "PointIncrementPerWave": 40.0,
+      "StartingPoints": 40.0,
+      "StartingWave": 4.0,
+      "ZombiePool": [
+       "ZombieNormal"
+      ]
+     },
+     {
+      "PointIncrementPerWave": 60.0,
+      "StartingPoints": 60.0,
+      "StartingWave": 3.0,
+      "ZombiePool": [
+       "ZombieNormal"
+      ]
+     }
+    ],
+    "FlagWaveInterval": 5.0,
+    "FlagZombie": "ZombieFlag",
+    "MaxNextWaveHealthPercentage": 0.15,
+    "MinNextWaveHealthPercentage": 0.1,
+    "SpawnColEnd": 20.0,
+    "SpawnColStart": 10.0,
+    "Wave": [
+     {
+      "DynamicPlantfood": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Event": [],
+      "Spawn": [
+       {
+        "Line": 3.0,
+        "Num": 2.0,
+        "Zombie": "ZombieNormal"
+       }
+      ]
+     },
+     {
+      "DynamicPlantfood": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Event": [],
+      "Spawn": [
+       {
+        "Line": 3.0,
+        "Num": 3.0,
+        "Zombie": "ZombieNormal"
+       }
+      ]
+     },
+     {
+      "DynamicPlantfood": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Event": [],
+      "Spawn": [
+       {
+        "Line": 3.0,
+        "Num": 3.0,
+        "Zombie": "ZombieNormal"
+       }
+      ]
+     },
+     {
+      "DynamicPlantfood": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Event": [],
+      "Spawn": [
+       {
+        "Line": 3.0,
+        "Num": 4.0,
+        "Zombie": "ZombieNormal"
+       }
+      ]
+     },
+     {
+      "DynamicPlantfood": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "Event": [],
+      "Spawn": [
+       {
+        "Line": 3.0,
+        "Num": 6.0,
+        "Zombie": "ZombieNormal"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "Name": "Glove",
+   "Data": {}
+  }
+ ]
+}

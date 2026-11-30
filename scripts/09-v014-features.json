@@ -1,0 +1,187 @@
+{
+ "id": "v014-features",
+ "note": "v0.1.4 四项新能力回归：① shot/compare 的 ignoreRects 忽略区域 ② node 的 property 点路径取值 ③ plant/shovel 批量 items ④ 带上限探针统一 truncated 标记。",
+ "ops": [
+  {
+   "op": "scene",
+   "name": "MainMenu"
+  },
+  {
+   "op": "wait",
+   "scene": "MainMenu"
+  },
+  {
+   "op": "wait",
+   "ms": 800
+  },
+  {
+   "op": "assert",
+   "buttonName": "AdventureButton"
+  },
+  {
+   "op": "keys",
+   "kind": "plant",
+   "limit": 5
+  },
+  {
+   "op": "dump",
+   "what": "buttons",
+   "cap": 3
+  },
+  {
+   "op": "readlog",
+   "lines": 5
+  },
+  {
+   "op": "dump",
+   "what": "grid",
+   "optional": true
+  },
+  {
+   "op": "node",
+   "name": "AdventureButton",
+   "property": "visible"
+  },
+  {
+   "op": "node",
+   "name": "AdventureButton",
+   "property": "position/x"
+  },
+  {
+   "op": "node",
+   "name": "AdventureButton",
+   "property": "name"
+  },
+  {
+   "op": "node",
+   "name": "AdventureButton",
+   "property": "no_such_field",
+   "optional": true
+  },
+  {
+   "op": "shot",
+   "name": "v014-menu-a",
+   "baseline": "v014-menu",
+   "rebaseline": true
+  },
+  {
+   "op": "wait",
+   "ms": 400
+  },
+  {
+   "op": "shot",
+   "name": "v014-menu-b",
+   "baseline": "v014-menu",
+   "maxDiffRatio": 0.01
+  },
+  {
+   "op": "shot",
+   "name": "v014-menu-c",
+   "baseline": "v014-menu",
+   "maxDiffRatio": 0.02,
+   "ignoreRects": [
+    [
+     0,
+     0,
+     1620,
+     120
+    ],
+    [
+     0,
+     780,
+     1620,
+     120
+    ]
+   ]
+  },
+  {
+   "op": "adventure",
+   "chapter": 1,
+   "level": 1,
+   "preset": "PlantSunflowerPea,PlantFirenut,PlantIcePea",
+   "timeoutMs": 40000
+  },
+  {
+   "op": "wait",
+   "battle": true,
+   "timeoutMs": 30000
+  },
+  {
+   "op": "wait",
+   "ms": 2500
+  },
+  {
+   "op": "dialog",
+   "name": "close",
+   "optional": true
+  },
+  {
+   "op": "pause",
+   "on": false
+  },
+  {
+   "op": "wait",
+   "battle": true,
+   "timeoutMs": 10000
+  },
+  {
+   "op": "wait",
+   "ms": 600
+  },
+  {
+   "op": "dump",
+   "what": "cards"
+  },
+  {
+   "op": "plant",
+   "items": [
+    [
+     1,
+     3,
+     3
+    ],
+    [
+     2,
+     3,
+     4
+    ]
+   ],
+   "batchOptional": true
+  },
+  {
+   "op": "wait",
+   "ms": 600
+  },
+  {
+   "op": "shot",
+   "name": "v014-batch-plant"
+  },
+  {
+   "op": "shovel",
+   "items": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "batchOptional": true
+  },
+  {
+   "op": "wait",
+   "ms": 600
+  },
+  {
+   "op": "shot",
+   "name": "v014-batch-shovel"
+  },
+  {
+   "op": "assert",
+   "battle": true,
+   "scene": "TowerDefense"
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "id": "v014-review",
+ "note": "v0.1.4 复核回归：① 全图被 ignoreRects 覆盖必须报 no-pixels 而不是假通过 ② node property 与 props:true 可共存 ③ 写错的 items 元素不能被 batchOptional 吞成通过 ④ property 取不到要失败 ⑤ 正常路径无回归。",
+ "ops": [
+  {
+   "op": "scene",
+   "name": "MainMenu"
+  },
+  {
+   "op": "wait",
+   "scene": "MainMenu"
+  },
+  {
+   "op": "wait",
+   "ms": 800
+  },
+  {
+   "op": "shot",
+   "name": "rv-base",
+   "baseline": "rv-menu",
+   "rebaseline": true
+  },
+  {
+   "op": "wait",
+   "ms": 300
+  },
+  {
+   "op": "shot",
+   "name": "rv-ignore-all",
+   "baseline": "rv-menu",
+   "ignoreRects": [
+    [
+     0,
+     0,
+     1620,
+     900
+    ]
+   ],
+   "optional": true
+  },
+  {
+   "op": "shot",
+   "name": "rv-ignore-part",
+   "baseline": "rv-menu",
+   "ignoreRects": [
+    [
+     0,
+     0,
+     1620,
+     120
+    ]
+   ],
+   "maxDiffRatio": 0.02
+  },
+  {
+   "op": "node",
+   "name": "AdventureButton",
+   "property": "visible",
+   "props": true
+  },
+  {
+   "op": "node",
+   "name": "AdventureButton",
+   "property": "position/x"
+  },
+  {
+   "op": "node",
+   "name": "AdventureButton",
+   "property": "definitely_not_a_field",
+   "optional": true
+  },
+  {
+   "op": "adventure",
+   "chapter": 1,
+   "level": 1,
+   "preset": "PlantSunflowerPea,PlantFirenut",
+   "timeoutMs": 40000
+  },
+  {
+   "op": "wait",
+   "battle": true,
+   "timeoutMs": 30000
+  },
+  {
+   "op": "wait",
+   "ms": 2500
+  },
+  {
+   "op": "dialog",
+   "name": "close",
+   "optional": true
+  },
+  {
+   "op": "pause",
+   "on": false
+  },
+  {
+   "op": "wait",
+   "battle": true,
+   "timeoutMs": 10000
+  },
+  {
+   "op": "wait",
+   "ms": 600
+  },
+  {
+   "op": "plant",
+   "items": [
+    [
+     1,
+     3,
+     3
+    ],
+    [
+     2,
+     3,
+     4
+    ]
+   ],
+   "batchOptional": true
+  },
+  {
+   "op": "wait",
+   "ms": 700
+  },
+  {
+   "op": "plant",
+   "items": [
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "batchOptional": true,
+   "optional": true
+  },
+  {
+   "op": "wait",
+   "ms": 300
+  },
+  {
+   "op": "shovel",
+   "items": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "batchOptional": true
+  },
+  {
+   "op": "wait",
+   "ms": 500
+  },
+  {
+   "op": "plant",
+   "items": [
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "batchOptional": true
+  },
+  {
+   "op": "assert",
+   "battle": true,
+   "scene": "TowerDefense"
+  }
+ ]
+}

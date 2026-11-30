@@ -1,0 +1,30 @@
+{
+ "id": "battle-1-1",
+ "ops": [
+  {
+   "op": "adventure",
+   "chapter": 1,
+   "level": 1,
+   "timeoutMs": 30000
+  },
+  {
+   "op": "choose",
+   "count": 7,
+   "timeoutMs": 40000
+  },
+  {
+   "op": "wait",
+   "ms": 500
+  },
+  {
+   "op": "plant",
+   "slot": 1,
+   "row": 3,
+   "col": 3
+  },
+  {
+   "op": "shot",
+   "name": "battle"
+  }
+ ]
+}

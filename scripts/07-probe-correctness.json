@@ -1,0 +1,39 @@
+{
+ "id": "probe-correctness",
+ "note": "探针正确性回归（0.1.2 修的四项）：dump cards 的 rect 必须指向真实卡片、能点中；名称必须非空；dump tree 必须报告截断；新断言 button/slotKey/count 必须工作。",
+ "ops": [
+  {"op": "scene", "name": "MainMenu"},
+  {"op": "wait", "scene": "MainMenu"},
+  {"op": "wait", "ms": 600},
+
+  {"op": "assert", "buttonName": "AdventureButton"},
+  {"op": "assert", "countName": "AdventureButton", "count": 1},
+
+  {"op": "dump", "what": "tree", "depth": 3, "cap": 50},
+
+  {"op": "adventure", "chapter": 1, "level": 1,
+   "preset": "PlantSunflowerPea,PlantFirenut,PlantIcePea"},
+  {"op": "wait", "battle": true, "timeoutMs": 30000},
+  {"op": "wait", "ms": 2000},
+  {"op": "dialog", "name": "close", "optional": true},
+  {"op": "pause", "on": false},
+  {"op": "wait", "battle": true, "timeoutMs": 10000},
+  {"op": "wait", "ms": 600},
+
+  {"op": "assert", "slotKey": 1, "key": "PlantSunflowerPea"},
+  {"op": "assert", "slotKey": 2, "key": "PlantFirenut"},
+
+  {"op": "dump", "what": "cards"},
+
+  {"op": "click", "x": 75, "y": 133},
+  {"op": "wait", "ms": 500},
+  {"op": "dump", "what": "cards"},
+  {"op": "slot", "slot": 1, "on": false},
+  {"op": "wait", "ms": 300},
+
+  {"op": "dump", "what": "grid"},
+  {"op": "plant", "slot": 2, "row": 3, "col": 3},
+  {"op": "wait", "ms": 800},
+  {"op": "shot", "name": "probe-correctness-battle"}
+ ]
+}

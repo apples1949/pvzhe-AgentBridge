@@ -1,0 +1,30 @@
+{
+ "id": "newfeatures-smoke",
+ "note": "四项新能力冒烟：touch / pinch / input / drop。触摸用 down+up（不点按钮），主界面有视差会让按钮漂移，所以不做界面基线对比（基线回归见 04-assert-suite）。",
+ "ops": [
+  {"op": "dialog", "name": "close", "optional": true},
+  {"op": "scene", "name": "MainMenu"},
+  {"op": "wait", "scene": "MainMenu"},
+  {"op": "wait", "ms": 700},
+  {"op": "assert", "scene": "MainMenu"},
+  {"op": "assert", "node": "AdventureButton"},
+
+  {"op": "touch", "x": 810, "y": 60, "action": "down", "index": 0},
+  {"op": "wait", "ms": 120},
+  {"op": "dump", "what": "input"},
+  {"op": "touch", "x": 810, "y": 60, "action": "up", "index": 0},
+  {"op": "wait", "ms": 120},
+  {"op": "dump", "what": "input"},
+
+  {"op": "pinch", "center": [810, 450], "from": 150, "to": 350, "steps": 8},
+  {"op": "assert", "scene": "MainMenu"},
+  {"op": "assert", "node": "AdventureButton"},
+
+  {"op": "input", "text": "调试桥 0.1.1 中文输入 OK", "path": "/root/CommandConsole/ConsolePanel/VBox/InputBar/InputLine"},
+  {"op": "dump", "what": "input"},
+
+  {"op": "drop", "dryRun": true},
+
+  {"op": "shot", "name": "nf-final"}
+ ]
+}

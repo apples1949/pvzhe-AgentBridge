@@ -1,0 +1,20 @@
+{
+ "id": "assert-fail-example",
+ "note": "故意失败，用来验收失败自动截图存证；expectFail=true 让 report 把它算作'预期失败'而非真故障",
+ "ops": [
+  {
+   "op": "scene",
+   "name": "MainMenu",
+   "timeoutMs": 30000
+  },
+  {
+   "op": "assert",
+   "scene": "TowerDefense"
+  },
+  {
+   "op": "shot",
+   "name": "never-reached"
+  }
+ ],
+ "expectFail": true
+}

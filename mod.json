@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 2,
+  "id": "agentbridge",
+  "name": "AI 调试桥",
+  "version": "0.1.5",
+  "author": "apples1949",
+  "description": "给外部 AI/脚本用的调试桥：往 Mod 目录的 AgentBridge\\inbox 写一条 JSON 命令，游戏内自动执行——直达主界面/选卡/商店等场景、开指定关卡、按槽位种植物、用铲子手套、截图、模拟鼠标点击与按键，结果写回 outbox。仅供开发调试，不影响正常游戏。",
+  "playInstructions": "这是开发调试工具，正常玩不用管它。\n1. 命令目录：%APPDATA%\\Godot\\app_userdata\\植物大战僵尸杂交版\\Mods\\AgentBridge\\（inbox 放命令、outbox 取结果、shots 存截图）。\n2. 命令与 API 说明见同目录 agent.md，或工作区 mods\\AgentBridge\\README.md。\n3. 不想用时把「启用调试桥」关掉，或直接禁用本 Mod。",
+  "dependencies": [],
+  "conflicts": [],
+  "provides": {},
+  "overrides": {},
+  "scripts": [],
+  "runtimeAssembly": "Runtime/ModAssembly.dll",
+  "runtimeEntryType": "AgentBridgeEntry",
+  "runtimeApiVersion": 3,
+  "runtimeAssemblyPolicy": "optional",
+  "blueprints": [],
+  "translations": [],
+  "resources": [
+    "Runtime/ModAssembly.dll"
+  ],
+  "settings": [
+    {
+      "key": "enabled",
+      "type": "bool",
+      "label": "启用调试桥",
+      "group": "调试桥",
+      "description": "总开关。关闭后不再扫描命令文件（游戏照常运行）。",
+      "applyMode": "immediate",
+      "affectsGameplay": false,
+      "default": true
+    },
+    {
+      "key": "bridgeDir",
+      "type": "string",
+      "label": "命令目录（留空=默认）",
+      "group": "调试桥",
+      "description": "留空表示 user://Mods/AgentBridge。填绝对路径可指到工作区里的某个目录（便于 Agent 直接读写）。",
+      "applyMode": "immediate",
+      "affectsGameplay": false,
+      "default": ""
+    },
+    {
+      "key": "pollMs",
+      "type": "int",
+      "label": "轮询间隔（毫秒）",
+      "group": "调试桥",
+      "description": "多久检查一次 inbox。100~2000。默认 200。",
+      "min": 100,
+      "max": 2000,
+      "step": 50,
+      "applyMode": "immediate",
+      "affectsGameplay": false,
+      "default": 200
+    },
+    {
+      "key": "keepDone",
+      "type": "bool",
+      "label": "保留已处理命令",
+      "group": "调试桥",
+      "description": "关闭后命令执行完即从 inbox 删除（结果仍留在 outbox）。",
+      "applyMode": "immediate",
+      "affectsGameplay": false,
+      "default": true
+    },
+    {
+      "key": "readOnly",
+      "type": "bool",
+      "label": "只读模式",
+      "group": "调试桥",
+      "description": "打开后只允许查询类 op（status/dump/keys/node/shot/wait），任何会改游戏状态的 op 直接拒绝。",
+      "applyMode": "immediate",
+      "affectsGameplay": false,
+      "default": false
+    },
+    {
+      "key": "allowOps",
+      "type": "string",
+      "label": "op 白名单（留空=全部）",
+      "group": "调试桥",
+      "description": "逗号分隔的 op 名，例如：status,scene,shot,plant。填了以后只有这些 op 能执行，其余一律拒绝。",
+      "applyMode": "immediate",
+      "affectsGameplay": false,
+      "default": ""
+    },
+    {
+      "key": "keepFiles",
+      "type": "int",
+      "label": "每类最多保留文件数",
+      "group": "调试桥",
+      "description": "shots/done/outbox 各自最多保留几个文件（0=不清理，默认 48）。超出的按时间删最旧。热区图与失败截图各自保留 1/4；基线图单独保留 30 张。注意 1620x900 的 PNG 单张约 1.4MB。",
+      "min": 0,
+      "max": 5000,
+      "step": 10,
+      "applyMode": "immediate",
+      "affectsGameplay": false,
+      "default": 48
+    },
+    {
+      "key": "keepShotMB",
+      "type": "int",
+      "label": "截图总占用上限（MB）",
+      "group": "调试桥",
+      "description": "shots 目录总大小超过这个值就按时间删最旧的截图（0=不限制，默认 40）。单张 1620x900 PNG 约 1.4~2.3MB，只靠文件数控制不住体积。",
+      "min": 0,
+      "max": 2000,
+      "step": 10,
+      "applyMode": "immediate",
+      "affectsGameplay": false,
+      "default": 40
+    },
+    {
+      "key": "enableLog",
+      "type": "bool",
+      "label": "输出诊断日志",
+      "group": "诊断",
+      "description": "把每条命令的执行过程写进 godot.log。排查桥本身的问题时打开。",
+      "applyMode": "immediate",
+      "affectsGameplay": false,
+      "default": false
+    },
+    {
+      "key": "aboutChangelog",
+      "type": "text",
+      "label": "更新内容",
+      "group": "关于",
+      "content": "v0.1.5 · 2026-11-30（自包含分发）\n· 把 10 条预置脚本和完整 README 编译进 DLL：只拿到一个 .pmod 也能立刻有示例可抄、有手册可读。\n· 游戏启动时自动释放到桥目录的 scripts/_templates/（不会被自动执行，避免「释放→自动跑→归档→再释放」死循环）和 README-AgentBridge.md。\n· 释放只补缺、不覆盖，手改过的文件不会被冲掉。包体 66 KB → 162 KB。\n· 新增「关于作者」设置项。\n\nv0.1.4 · 2026-11-29（四项能力）\n① shot/compare 新增 ignoreRects 忽略区域：坐标按整屏窗口像素给（内部自动减 clip 偏移），分母改为「总像素−忽略像素」，热区图里忽略区画暗蓝；常驻 HUD 动画不再逼你放宽容差。\n② plant/shovel 新增 items 批量：[slot,row,col] / [row,col] 就地展开成多步，每步带 batchIndex，batchOptional:true 时某格失败不中断。\n③ node 新增 property 点路径取值（a/b/c，逐段试 Godot 属性→C# 属性/字段→无参方法），取不到会明确失败而不是给 null。\n④ keys/readlog/dump buttons/dump cards/dump grid/node --props/levellist 统一回 truncated(+count/limit/cap)。\n⑤ shot 新增 rebaseline:true（先删旧基准再重建），使带基线断言的脚本可重复执行。\n本轮另修 4 个实机接出的缺陷：Variant 值类型不能下钻、Godot Get(不存在属性) 不抛异常、JsonNode 有父对象导致批量展开失败、shovel 数组写法判定项数错误。\nv0.1.3 · 2026-11-28（扫盲区）\n盘点覆盖率发现 60 个 op 里 39 个从未进过回归。逐类实测后：①修 console 漏收输出——宿主有两条输出路径（回调 / CommandConsole.PrintLine 直接写 RichTextLabel），桥只收了前者，导致 /debuglist、/help 这类回 no-output；现改为执行前后读 OutputLog 取增量、剥 BBCode，并回 count/logBefore/logAfter；②新增 consoleOpen op（开/关宿主控制台，可走输入框真实提交路径做对照）；③确认 /sun 命令在 0.33.0 发布版自身失效（走宿主原生路径也把阳光设成 0），已在文档标注别用 /sun，改阳光请用 /debug sunmax on。\nv0.1.2 · 2026-11-28（探针正确性修复）\n修 5 项：dump cards 的 rect 改用 GetGlobalRect×finalTransform（之前指到栅栏）；卡片名多路兜底；滑入动画期 rect 为负 → 新增 rectUsable；dump tree 静默截断 → 报 truncated/count；assert 新增 button/slotKey/count。\nv0.1.1 · 2026-11-28\n补齐四项：touch/pinch 多点触摸、input 中文直填、drop 队列撤回、容差稳定截图+过渡帧防抖。\nv0.1.0 · 2026-11-24\n首版：命令轮询、场景直达、关卡启动、种植、铲子/手套、截图、点击与按键注入、控制台转发、UI 探针。"
+    },
+    {
+      "key": "aboutAuthor",
+      "type": "richtext",
+      "label": "关于作者",
+      "group": "关于",
+      "content": "AI 调试桥 v0.1.5 · 作者：apples1949\n\n[url=https://space.bilibili.com/186773722]B站空间[/url]\n[url=https://apples1949.lanzouc.com/b007uuknqd]蓝奏云合集下载（提取码762b）[/url]\n\n本 Mod 为开发调试工具，与《植物大战僵尸杂交重制版》官方无关。"
+    }
+  ]
+}
